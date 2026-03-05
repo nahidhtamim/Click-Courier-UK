@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="400" y2="300">
+      <stop offset="0%" stop-color="#fef9f0"/>
+      <stop offset="100%" stop-color="#fef3e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#bg2)"/>
+  <!-- Wallet -->
+  <rect x="100" y="80" width="200" height="140" rx="16" fill="#1e293b"/>
+  <rect x="100" y="80" width="200" height="40" rx="16" fill="#00d4aa"/>
+  <rect x="100" y="100" width="200" height="20" fill="#00d4aa"/>
+  <!-- Card inside -->
+  <rect x="120" y="135" width="160" height="70" rx="8" fill="#334155"/>
+  <text x="135" y="160" font-family="Arial" font-size="8" fill="#94a3b8">BALANCE</text>
+  <text x="135" y="185" font-family="Arial" font-size="22" fill="#00d4aa" font-weight="bold">£2,450</text>
+  <circle cx="265" cy="170" r="12" fill="#00d4aa" opacity="0.3"/>
+  <circle cx="253" cy="170" r="12" fill="#fbbf24" opacity="0.3"/>
+  <!-- Coins flying -->
+  <g>
+    <circle cx="80" cy="60" r="16" fill="#fbbf24" opacity="0.8"/>
+    <text x="80" y="65" font-family="Arial" font-size="14" fill="#92400e" text-anchor="middle" font-weight="bold">£</text>
+    <circle cx="320" cy="50" r="14" fill="#fbbf24" opacity="0.6"/>
+    <text x="320" y="55" font-family="Arial" font-size="12" fill="#92400e" text-anchor="middle" font-weight="bold">£</text>
+    <circle cx="340" cy="250" r="12" fill="#fbbf24" opacity="0.5"/>
+    <text x="340" y="255" font-family="Arial" font-size="10" fill="#92400e" text-anchor="middle" font-weight="bold">£</text>
+  </g>
+  <!-- Lightning bolt for instant -->
+  <path d="M55 130 L70 130 L63 155 L80 155 L50 195 L58 165 L42 165 Z" fill="#fbbf24" opacity="0.7"/>
+  <!-- Same-day badge -->
+  <rect x="115" y="235" width="170" height="32" rx="16" fill="#00d4aa"/>
+  <text x="200" y="256" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">SAME-DAY CASHOUT</text>
+</svg>

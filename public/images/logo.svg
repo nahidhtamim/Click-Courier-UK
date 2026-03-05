@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 50" fill="none">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+      <stop offset="0%" stop-color="#00d4aa"/>
+      <stop offset="100%" stop-color="#00b894"/>
+    </linearGradient>
+  </defs>
+  <!-- Icon: package with arrow -->
+  <rect x="2" y="8" width="34" height="34" rx="6" fill="url(#logoGrad)"/>
+  <path d="M12 25 L18 31 L28 18" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Text -->
+  <text x="46" y="22" font-family="Arial, sans-serif" font-size="18" font-weight="800" fill="#0f172a" letter-spacing="0.5">CLICK</text>
+  <text x="46" y="40" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#00d4aa" letter-spacing="2">COURIER</text>
+  <text x="152" y="40" font-family="Arial, sans-serif" font-size="10" font-weight="400" fill="#64748b" letter-spacing="1">UK</text>
+</svg>

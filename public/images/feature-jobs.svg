@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="400" y2="300">
+      <stop offset="0%" stop-color="#f0fdf9"/>
+      <stop offset="100%" stop-color="#e0f7f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#bg1)"/>
+  <!-- Phone mockup -->
+  <rect x="140" y="30" width="120" height="240" rx="16" fill="#1e293b"/>
+  <rect x="146" y="50" width="108" height="200" rx="4" fill="#f8fafc"/>
+  <!-- Screen content - job cards -->
+  <rect x="154" y="58" width="92" height="24" rx="4" fill="#00d4aa" opacity="0.15"/>
+  <text x="200" y="74" font-family="Arial" font-size="9" fill="#00d4aa" text-anchor="middle" font-weight="bold">9,000+ JOBS</text>
+  <rect x="154" y="90" width="92" height="36" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="168" cy="108" r="8" fill="#00d4aa" opacity="0.2"/>
+  <text x="182" y="104" font-family="Arial" font-size="7" fill="#334155">London → Bristol</text>
+  <text x="182" y="116" font-family="Arial" font-size="8" fill="#00d4aa" font-weight="bold">£45.00</text>
+  <rect x="154" y="132" width="92" height="36" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="168" cy="150" r="8" fill="#00d4aa" opacity="0.2"/>
+  <text x="182" y="146" font-family="Arial" font-size="7" fill="#334155">Manchester → Leeds</text>
+  <text x="182" y="158" font-family="Arial" font-size="8" fill="#00d4aa" font-weight="bold">£32.50</text>
+  <rect x="154" y="174" width="92" height="36" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="168" cy="192" r="8" fill="#00d4aa" opacity="0.2"/>
+  <text x="182" y="188" font-family="Arial" font-size="7" fill="#334155">Birmingham → Oxford</text>
+  <text x="182" y="200" font-family="Arial" font-size="8" fill="#00d4aa" font-weight="bold">£38.00</text>
+  <!-- Notification badge -->
+  <circle cx="250" cy="60" r="18" fill="#00d4aa"/>
+  <text x="250" y="65" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">24/7</text>
+  <!-- Decorative dots -->
+  <circle cx="60" cy="80" r="6" fill="#00d4aa" opacity="0.15"/>
+  <circle cx="80" cy="200" r="10" fill="#00d4aa" opacity="0.1"/>
+  <circle cx="340" cy="120" r="8" fill="#00d4aa" opacity="0.12"/>
+  <circle cx="320" cy="240" r="12" fill="#00d4aa" opacity="0.08"/>
+</svg>

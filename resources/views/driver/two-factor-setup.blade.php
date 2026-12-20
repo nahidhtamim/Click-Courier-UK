@@ -15,7 +15,7 @@
             <p class="text-xs text-slate-400 mb-4">Use an authenticator app like Google Authenticator, Authy, or 1Password to scan this QR code.</p>
 
             <div class="bg-white border-2 border-slate-200 rounded-xl p-6 flex justify-center">
-                <img src="https://chart.googleapis.com/chart?chs=200x200&chld=M|0&cht=qr&chl={{ urlencode($qrCodeUrl) }}" alt="QR Code" class="w-48 h-48">
+                <img src="{{ $qrCode }}" alt="QR Code" class="w-48 h-48">
             </div>
         </div>
 

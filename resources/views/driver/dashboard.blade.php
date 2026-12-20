@@ -49,14 +49,14 @@
                 </div>
                 <div>
                     <h4 class="font-bold text-red-800 mb-1">Account Rejected</h4>
-                    <p class="text-sm text-red-700">Unfortunately, your account application was not approved. Your subscription has been cancelled and a refund has been initiated to your original payment method.</p>
+                    <p class="text-sm text-red-700">Unfortunately, your account application was not approved. Your subscription has been cancelled.@if($user->subscriptions()->whereNotNull('stripe_payment_intent_id')->exists()) A refund to your original payment method has been initiated.@endif</p>
                     @if($user->rejection_reason)
                         <p class="text-sm text-red-600 mt-2"><strong>Reason:</strong> {{ $user->rejection_reason }}</p>
                     @endif
                     @if($user->rejected_at)
                         <p class="text-xs text-red-500 mt-2">Rejected on {{ $user->rejected_at->format('d M Y, H:i') }}</p>
                     @endif
-                    <p class="text-sm text-red-700 mt-3">If you believe this is a mistake, please contact us at <a href="mailto:info@clickcourier.co.uk" class="underline font-medium">info@clickcourier.co.uk</a>.</p>
+                    <p class="text-sm text-red-700 mt-3">If you believe this is a mistake, please contact us at <a href="mailto:{{ setting('company.email', 'info@clickcourier.co.uk') }}" class="underline font-medium">{{ setting('company.email', 'info@clickcourier.co.uk') }}</a>.</p>
                 </div>
             </div>
         </div>
@@ -103,7 +103,7 @@
                 <h3 class="text-sm font-bold text-slate-900">Subscription</h3>
             </div>
             @if($subscription)
-                <p class="text-sm font-bold text-slate-900">{{ $subscription->plan->name }}</p>
+                <p class="text-sm font-bold text-slate-900">{{ $subscription->plan_name }}</p>
                 <p class="text-xs text-slate-400 mt-1">Expires {{ $subscription->ends_at?->format('d M Y') ?? 'N/A' }}</p>
             @else
                 <p class="text-sm text-slate-400">No active subscription</p>

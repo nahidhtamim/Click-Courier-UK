@@ -49,7 +49,8 @@
                 <div class="logo-icon">CC</div>
                 <div>
                     <div class="logo-text">Click Courier <span>UK</span></div>
-                    <p style="font-size: 11px; color: #64748b;">Click Courier UK LTD</p>
+                    <p style="font-size: 11px; color: #64748b;">{{ setting('company.copyright', 'Click Courier UK LTD') }}</p>
+                    <p style="font-size: 11px; color: #64748b;">{{ setting('company.address') }}</p>
                 </div>
             </div>
             <div class="invoice-title">
@@ -88,12 +89,12 @@
             <tbody>
                 <tr>
                     <td>
-                        <strong>{{ $subscription->plan->name ?? 'Subscription Plan' }}</strong>
+                        <strong>{{ $subscription->plan_name }}</strong>
                         <br><span style="font-size: 12px; color: #64748b;">{{ $subscription->plan->tagline ?? '' }}</span>
                     </td>
                     <td>
                         {{ $subscription->starts_at?->format('d M Y') ?? 'N/A' }} - {{ $subscription->ends_at?->format('d M Y') ?? 'N/A' }}
-                        <br><span style="font-size: 12px; color: #64748b;">{{ $subscription->plan->duration_months ?? 0 }} months</span>
+                        <br><span style="font-size: 12px; color: #64748b;">{{ $subscription->plan_duration_snapshot ?? $subscription->plan->duration_months ?? 0 }} months</span>
                     </td>
                     <td>&pound;{{ number_format($subscription->amount_paid, 2) }}</td>
                 </tr>
@@ -118,8 +119,8 @@
         </div>
 
         <div class="footer">
-            <p>&copy; {{ date('Y') }} Click Courier UK LTD. All rights reserved.</p>
-            <p style="margin-top: 4px;">info@clickcourier.co.uk</p>
+            <p>&copy; {{ date('Y') }} {{ setting('company.copyright', 'Click Courier UK LTD') }}. All rights reserved.</p>
+            <p style="margin-top: 4px;">{{ setting('company.email', 'info@clickcourier.co.uk') }}</p>
         </div>
     </div>
 

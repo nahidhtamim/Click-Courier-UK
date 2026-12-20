@@ -68,7 +68,15 @@
                     </div>
                 </form>
                 <div class="px-6 pb-4">
-                    <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" class="inline" onsubmit="return confirm('Delete this FAQ?')">
+                    @foreach(['up' => 'Move up', 'down' => 'Move down'] as $direction => $label)
+                    @continue($direction === 'up' ? $loop->parent->first : $loop->parent->last)
+                    <form action="{{ route('admin.faqs.move', $faq) }}" method="POST" class="inline mr-4">
+                        @csrf
+                        <input type="hidden" name="direction" value="{{ $direction }}">
+                        <button type="submit" class="text-xs text-slate-400 hover:text-emerald-600 font-medium transition-colors">{{ $label }}</button>
+                    </form>
+                @endforeach
+                <form action="{{ route('admin.faqs.destroy', $faq) }}" method="POST" class="inline" onsubmit="return confirm('Delete this FAQ?')">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="text-xs text-red-500 hover:text-red-600 font-medium transition-colors">

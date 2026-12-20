@@ -49,14 +49,22 @@ class FaqController extends Controller
         return back()->with('success', 'FAQ deleted successfully.');
     }
 
-    public function reorder(Request $request)
+    public function move(Request $request, Faq $faq)
     {
-        $request->validate(['order' => 'required|array']);
+        $validated = $request->validate(['direction' => 'required|in:up,down']);
 
-        foreach ($request->order as $index => $id) {
-            Faq::where('id', $id)->update(['sort_order' => $index]);
+        $ids = Faq::orderBy('sort_order')->orderBy('id')->pluck('id')->all();
+        $from = array_search($faq->id, $ids);
+        $to = $validated['direction'] === 'up' ? $from - 1 : $from + 1;
+
+        if (isset($ids[$to])) {
+            [$ids[$from], $ids[$to]] = [$ids[$to], $ids[$from]];
+
+            foreach ($ids as $index => $id) {
+                Faq::where('id', $id)->update(['sort_order' => $index + 1]);
+            }
         }
 
-        return response()->json(['success' => true]);
+        return back()->with('success', 'FAQ order updated.');
     }
 }

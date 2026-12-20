@@ -13,7 +13,7 @@
             </tr>
             <tr>
                 <td style="padding: 4px 0; color: #475569; font-size: 14px;">Price</td>
-                <td style="padding: 4px 0; color: #0f172a; font-size: 14px; font-weight: 600; text-align: right;">R{{ number_format($plan->price, 2) }}</td>
+                <td style="padding: 4px 0; color: #0f172a; font-size: 14px; font-weight: 600; text-align: right;">&pound;{{ number_format($plan->price, 2) }}</td>
             </tr>
             <tr>
                 <td style="padding: 4px 0; color: #475569; font-size: 14px;">Duration</td>

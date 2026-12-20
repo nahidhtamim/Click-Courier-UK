@@ -22,7 +22,7 @@
                 @if(setting('legal.privacy_content'))
                     {!! setting('legal.privacy_content') !!}
                 @else
-                    <p class="text-slate-400 text-center">Privacy Policy content has not been added yet.</p>
+                    @include('legal.privacy')
                 @endif
             </div>
         </div>

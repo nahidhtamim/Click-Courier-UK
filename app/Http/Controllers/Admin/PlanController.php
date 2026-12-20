@@ -23,7 +23,7 @@ class PlanController extends Controller
     public function store(Request $request)
     {
         $validated = $this->validatePlan($request);
-        $validated['slug'] = Str::slug($validated['name']);
+        $validated['slug'] = $this->uniqueSlug($validated['name']);
         $validated['is_popular'] = $request->boolean('is_popular');
         $validated['is_active'] = $request->boolean('is_active');
         $validated['features'] = array_values(array_filter($request->input('features', [])));
@@ -73,12 +73,29 @@ class PlanController extends Controller
             return back()->with('error', 'Cannot delete a plan with active subscriptions. Deactivate it instead.');
         }
 
+        // Past payments and unfinished registrations still refer to the plan
+        if ($plan->subscriptions()->exists() || $plan->pendingRegistrations()->exists()) {
+            return back()->with('error', 'This plan has payment history, so it cannot be deleted. Deactivate it instead to hide it from new drivers.');
+        }
+
         // Archive on Stripe
         $this->archiveStripeProduct($plan);
 
         $plan->delete();
 
         return redirect()->route('admin.plans.index')->with('success', 'Plan deleted successfully.');
+    }
+
+    private function uniqueSlug(string $name): string
+    {
+        $base = Str::slug($name) ?: 'plan';
+        $slug = $base;
+
+        for ($i = 2; Plan::where('slug', $slug)->exists(); $i++) {
+            $slug = "{$base}-{$i}";
+        }
+
+        return $slug;
     }
 
     private function validatePlan(Request $request): array
@@ -122,7 +139,7 @@ class PlanController extends Controller
             // Create new Stripe Price (prices are immutable in Stripe)
             $price = \Stripe\Price::create([
                 'product' => $plan->stripe_product_id,
-                'unit_amount' => (int) ($plan->price * 100),
+                'unit_amount' => $plan->priceInPence(),
                 'currency' => 'gbp',
             ]);
 

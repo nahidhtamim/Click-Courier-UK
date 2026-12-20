@@ -36,6 +36,17 @@ class ProfileController extends Controller
         return back()->with('success', 'Profile updated successfully.');
     }
 
+    public function document(Request $request, string $document)
+    {
+        $path = in_array($document, ['driving_licence_front', 'driving_licence_back', 'insurance_document'], true)
+            ? $request->user()->$document
+            : null;
+
+        abort_unless($path && Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->response($path);
+    }
+
     public function updateDocuments(Request $request)
     {
         $user = $request->user();
@@ -57,7 +68,7 @@ class ProfileController extends Controller
                     Storage::disk('local')->delete($user->$field);
                 }
 
-                $extension = $request->file($field)->getClientOriginalExtension();
+                $extension = $request->file($field)->extension();
                 $newPath = "{$userDir}/{$field}.{$extension}";
                 $request->file($field)->storeAs($userDir, "{$field}.{$extension}", 'local');
                 $user->$field = $newPath;

@@ -89,6 +89,9 @@
                                 <p class="text-[10px] {{ $user->$field ? 'text-emerald-500' : 'text-slate-400' }}">
                                     {{ $user->$field ? 'Uploaded' : 'Not uploaded' }}
                                 </p>
+                                @if($user->$field)
+                                    <a href="{{ route('profile.document', $field) }}" target="_blank" class="text-[10px] font-semibold text-emerald-600 hover:underline">View file</a>
+                                @endif
                             </div>
                         </div>
                         <label class="block">

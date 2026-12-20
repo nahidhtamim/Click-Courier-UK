@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Driver;
 
 use App\Http\Controllers\Controller;
 use App\Mail\SubscriptionCancelled;
-use App\Mail\SubscriptionPurchased;
 use App\Models\Plan;
 use App\Models\Subscription;
 use Illuminate\Http\Request;
@@ -62,32 +61,11 @@ class SubscriptionController extends Controller
         if (config('stripe.secret')) {
             \Stripe\Stripe::setApiKey(config('stripe.secret'));
 
-            $lineItems = [];
-
-            if ($plan->stripe_price_id) {
-                $lineItems[] = [
-                    'price' => $plan->stripe_price_id,
-                    'quantity' => 1,
-                ];
-            } else {
-                $lineItems[] = [
-                    'price_data' => [
-                        'currency' => 'gbp',
-                        'product_data' => [
-                            'name' => $plan->name,
-                            'description' => $plan->tagline,
-                        ],
-                        'unit_amount' => (int) ($plan->price * 100),
-                    ],
-                    'quantity' => 1,
-                ];
-            }
-
             $checkout = \Stripe\Checkout\Session::create([
                 'payment_method_types' => ['card'],
-                'line_items' => $lineItems,
+                'line_items' => [$plan->stripeLineItem()],
                 'mode' => 'payment',
-                'success_url' => route('subscription.buy.success') . '?session_id={CHECKOUT_SESSION_ID}&plan_id=' . $plan->id,
+                'success_url' => route('subscription.buy.success') . '?session_id={CHECKOUT_SESSION_ID}',
                 'cancel_url' => route('subscription') . '?cancelled=1',
                 'customer_email' => $user->email,
                 'metadata' => [
@@ -100,25 +78,7 @@ class SubscriptionController extends Controller
         }
 
         // Dev mode: create subscription directly
-        $subscription = Subscription::create([
-            'user_id' => $user->id,
-            'plan_id' => $plan->id,
-            'status' => 'active',
-            'amount_paid' => $plan->price,
-            'starts_at' => now(),
-            'ends_at' => now()->addMonths($plan->duration_months),
-            'auto_renew' => $user->auto_renew,
-            'plan_name_snapshot' => $plan->name,
-            'plan_price_snapshot' => $plan->price,
-            'plan_commission_snapshot' => $plan->commission_rate,
-            'plan_duration_snapshot' => $plan->duration_months,
-        ]);
-
-        try {
-            Mail::to($user->email)->send(new SubscriptionPurchased($user, $plan, $subscription));
-        } catch (\Exception $e) {
-            // Don't block purchase if email fails
-        }
+        Subscription::startFor($user, $plan)->sendConfirmation();
 
         return redirect()->route('subscription')->with('success', 'Subscription purchased successfully!');
     }
@@ -126,47 +86,26 @@ class SubscriptionController extends Controller
     public function buySuccess(Request $request)
     {
         $sessionId = $request->query('session_id');
-        $planId = $request->query('plan_id');
 
-        if (!$sessionId || !$planId) {
+        if (!is_string($sessionId) || $sessionId === '' || !config('stripe.secret')) {
             return redirect()->route('subscription')->with('error', 'Invalid payment session.');
         }
 
-        $user = $request->user();
-        $plan = Plan::findOrFail($planId);
-
-        // Verify payment with Stripe
-        if (config('stripe.secret')) {
+        try {
             \Stripe\Stripe::setApiKey(config('stripe.secret'));
             $session = \Stripe\Checkout\Session::retrieve($sessionId);
-
-            if ($session->payment_status !== 'paid') {
-                return redirect()->route('subscription')->with('error', 'Payment was not completed.');
-            }
+        } catch (\Exception $e) {
+            report($e);
+            return redirect()->route('subscription')->with('error', "We couldn't confirm your payment yet. If you were charged, your plan will appear here shortly.");
         }
 
-        // Prevent duplicate subscription
-        if (!$user->activeSubscription) {
-            $subscription = Subscription::create([
-                'user_id' => $user->id,
-                'plan_id' => $plan->id,
-                'stripe_checkout_session_id' => $sessionId,
-                'status' => 'active',
-                'amount_paid' => $plan->price,
-                'starts_at' => now(),
-                'ends_at' => now()->addMonths($plan->duration_months),
-                'auto_renew' => $user->auto_renew,
-                'plan_name_snapshot' => $plan->name,
-                'plan_price_snapshot' => $plan->price,
-                'plan_commission_snapshot' => $plan->commission_rate,
-                'plan_duration_snapshot' => $plan->duration_months,
-            ]);
+        // The session must belong to the person who is logged in
+        if ((string) ($session->metadata->user_id ?? '') !== (string) $request->user()->id) {
+            return redirect()->route('subscription')->with('error', 'Invalid payment session.');
+        }
 
-            try {
-                Mail::to($user->email)->send(new SubscriptionPurchased($user, $plan, $subscription));
-            } catch (\Exception $e) {
-                // Don't block purchase if email fails
-            }
+        if (!Subscription::fulfilCheckout($session)) {
+            return redirect()->route('subscription')->with('error', 'Payment was not completed.');
         }
 
         return redirect()->route('subscription')->with('success', 'Subscription purchased successfully!');

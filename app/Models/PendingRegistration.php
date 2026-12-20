@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class PendingRegistration extends Model
 {
@@ -28,6 +29,18 @@ class PendingRegistration extends Model
             'expires_at' => 'datetime',
             'auto_renew' => 'boolean',
         ];
+    }
+
+    /** Delete this registration together with its uploaded documents. */
+    public function discard(): void
+    {
+        $directory = dirname($this->driving_licence_front);
+
+        if (str_starts_with($directory, 'pending/')) {
+            Storage::disk('local')->deleteDirectory($directory);
+        }
+
+        $this->delete();
     }
 
     public function plan(): BelongsTo

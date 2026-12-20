@@ -46,8 +46,12 @@
                 </div>
             </div>
 
+            @if($user->status === 'rejected' && $user->rejection_reason)
+                <p class="mt-4 text-xs text-slate-500"><strong>Rejection reason:</strong> {{ $user->rejection_reason }}</p>
+            @endif
+
             {{-- Actions --}}
-            <div class="mt-8 pt-6 border-t border-slate-100 flex gap-3">
+            <div class="mt-8 pt-6 border-t border-slate-100 space-y-4">
                 @if($user->status !== 'approved')
                     <form action="{{ route('admin.drivers.approve', $user) }}" method="POST">
                         @csrf
@@ -60,6 +64,10 @@
                     <form action="{{ route('admin.drivers.reject', $user) }}" method="POST"
                           onsubmit="return confirm('Are you sure you want to reject this driver? Their subscription will be cancelled and a refund will be initiated.')">
                         @csrf
+                        <label for="reason" class="block text-xs text-slate-400 mb-1">Reason (sent to the driver)</label>
+                        <textarea name="reason" id="reason" rows="2" maxlength="1000" placeholder="e.g. Your insurance document has expired."
+                                  class="w-full mb-2 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">{{ old('reason') }}</textarea>
+                        @error('reason') <p class="mb-2 text-xs text-red-500">{{ $message }}</p> @enderror
                         <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-xs font-bold rounded-lg transition-colors uppercase tracking-wider">
                             Reject & Refund
                         </button>
@@ -127,7 +135,7 @@
                 @foreach($user->subscriptions as $sub)
                     <div class="p-4 rounded-lg border border-slate-100 mb-3">
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-sm font-bold text-slate-900">{{ $sub->plan->name ?? 'Unknown' }}</span>
+                            <span class="text-sm font-bold text-slate-900">{{ $sub->plan_name }}</span>
                             @if($sub->status === 'active')
                                 <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold">Active</span>
                             @else

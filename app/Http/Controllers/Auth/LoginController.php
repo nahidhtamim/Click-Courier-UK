@@ -29,7 +29,7 @@ class LoginController extends Controller
             if ($user->hasTwoFactorEnabled()) {
                 Auth::logout();
                 $request->session()->put('2fa:user_id', $user->id);
-                $request->session()->put('2fa:is_admin', false);
+                $request->session()->put('2fa:is_admin', $user->isAdmin());
                 $request->session()->put('2fa:remember', $remember);
                 return redirect()->route('two-factor.challenge');
             }

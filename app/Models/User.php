@@ -62,7 +62,7 @@ class User extends Authenticatable
 
     public function activeSubscription(): HasOne
     {
-        return $this->hasOne(Subscription::class)->where('status', 'active')->latestOfMany();
+        return $this->hasOne(Subscription::class)->ofMany(['id' => 'max'], fn ($query) => $query->current());
     }
 
     public function isAdmin(): bool

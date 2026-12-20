@@ -56,7 +56,11 @@ class DriverController extends Controller
 
     public function approve(User $user)
     {
-        $user->update(['status' => 'approved']);
+        $user->update([
+            'status' => 'approved',
+            'rejected_at' => null,
+            'rejection_reason' => null,
+        ]);
 
         try {
             Mail::to($user->email)->send(new DriverApproved($user));
@@ -67,10 +71,14 @@ class DriverController extends Controller
         return back()->with('success', "Driver {$user->first_name} {$user->last_name} has been approved.");
     }
 
-    public function reject(User $user)
+    public function reject(Request $request, User $user)
     {
+        $validated = $request->validate(['reason' => 'nullable|string|max:1000']);
+        $reason = $validated['reason'] ?? 'Your application did not meet our current requirements.';
+
         // Cancel active subscription and initiate Stripe refund
         $refundMessage = '';
+        $driverRefundMessage = '';
         $activeSubscription = $user->activeSubscription;
 
         if ($activeSubscription) {
@@ -88,6 +96,7 @@ class DriverController extends Controller
                         ]);
                         $activeSubscription->update(['stripe_payment_intent_id' => $session->payment_intent]);
                         $refundMessage = ' Stripe refund initiated.';
+                        $driverRefundMessage = 'A refund to your original payment method has been initiated.';
                     }
                 } catch (\Exception $e) {
                     $refundMessage = " Stripe refund failed: {$e->getMessage()}";
@@ -98,11 +107,11 @@ class DriverController extends Controller
         $user->update([
             'status' => 'rejected',
             'rejected_at' => now(),
-            'rejection_reason' => 'Application rejected by admin.',
+            'rejection_reason' => $reason,
         ]);
 
         try {
-            Mail::to($user->email)->send(new DriverRejected($user, 'Application rejected by admin.', $refundMessage));
+            Mail::to($user->email)->send(new DriverRejected($user, $reason, $driverRefundMessage));
         } catch (\Exception $e) {
             // Don't block rejection if email fails
         }

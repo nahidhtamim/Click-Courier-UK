@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel') - Click Courier UK</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +14,8 @@
     <div class="flex min-h-screen">
 
         {{-- Sidebar --}}
-        <aside class="fixed inset-y-0 left-0 w-64 bg-slate-900 text-white z-40 flex flex-col">
+        <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-slate-900/50 z-40 lg:hidden"></div>
+        <aside id="admin-sidebar" class="fixed inset-y-0 left-0 w-64 bg-slate-900 text-white z-50 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200">
             {{-- Logo --}}
             <div class="p-6 border-b border-slate-800">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
@@ -106,11 +108,16 @@
         </aside>
 
         {{-- Main Content --}}
-        <main class="flex-1 ml-64">
+        <main class="flex-1 min-w-0 lg:ml-64">
             {{-- Top Bar --}}
-            <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200 px-8 py-4">
+            <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200 px-4 sm:px-8 py-4">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-lg font-bold text-slate-900">@yield('page-title', 'Dashboard')</h2>
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button type="button" id="sidebar-toggle" class="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Open menu" aria-controls="admin-sidebar" aria-expanded="false">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        </button>
+                        <h2 class="text-lg font-bold text-slate-900 truncate">@yield('page-title', 'Dashboard')</h2>
+                    </div>
                     <a href="/" target="_blank" class="text-xs text-slate-400 hover:text-emerald-500 transition-colors flex items-center gap-1">
                         View Site
                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -119,7 +126,7 @@
             </header>
 
             {{-- Page Content --}}
-            <div class="p-8">
+            <div class="p-4 sm:p-8">
                 @if(session('success'))
                     <div class="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm flex items-center gap-3">
                         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -139,6 +146,21 @@
         </main>
     </div>
 
+    <script>
+        (() => {
+            const sidebar = document.getElementById('admin-sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const toggle = document.getElementById('sidebar-toggle');
+            const setOpen = (open) => {
+                sidebar.classList.toggle('-translate-x-full', !open);
+                backdrop.classList.toggle('hidden', !open);
+                toggle.setAttribute('aria-expanded', open);
+            };
+            toggle.addEventListener('click', () => setOpen(true));
+            backdrop.addEventListener('click', () => setOpen(false));
+            document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+        })();
+    </script>
     @stack('scripts')
 </body>
 </html>

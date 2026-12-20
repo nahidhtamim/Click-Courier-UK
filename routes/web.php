@@ -56,23 +56,23 @@ Route::get('/faqs', function () {
     return view('pages.faqs', compact('faqs'));
 });
 
-Route::post('/contact', [ContactController::class, 'store']);
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:forms');
 
 // Guest-only auth routes
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-    Route::post('/register', [RegisterController::class, 'register']);
+    Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:forms');
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [LoginController::class, 'login']);
+    Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:login');
     Route::get('/forgot-password', [ForgotPasswordController::class, 'showForgotForm'])->name('password.request');
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])->name('password.email');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])->middleware('throttle:forms')->name('password.email');
     Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
     Route::post('/reset-password', [ResetPasswordController::class, 'reset'])->name('password.update');
 });
 
 // 2FA challenge (user not fully logged in yet)
 Route::get('/two-factor-challenge', [TwoFactorChallengeController::class, 'show'])->name('two-factor.challenge');
-Route::post('/two-factor-challenge', [TwoFactorChallengeController::class, 'verify'])->name('two-factor.challenge.verify');
+Route::post('/two-factor-challenge', [TwoFactorChallengeController::class, 'verify'])->middleware('throttle:two-factor')->name('two-factor.challenge.verify');
 
 // Stripe callbacks (user not logged in yet)
 Route::get('/register/success', [RegisterController::class, 'handleStripeSuccess'])->name('register.success');
@@ -91,6 +91,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/documents', [ProfileController::class, 'updateDocuments'])->name('profile.documents');
+    Route::get('/profile/documents/{document}', [ProfileController::class, 'document'])->name('profile.document');
 
     // Password
     Route::get('/password', [PasswordController::class, 'show'])->name('password.change');
@@ -106,6 +107,7 @@ Route::middleware('auth')->group(function () {
     // Two-Factor Authentication
     Route::get('/two-factor', [TwoFactorController::class, 'show'])->name('two-factor.show');
     Route::post('/two-factor/enable', [TwoFactorController::class, 'enable'])->name('two-factor.enable');
+    Route::get('/two-factor/setup', [TwoFactorController::class, 'setup'])->name('two-factor.setup');
     Route::post('/two-factor/confirm', [TwoFactorController::class, 'confirm'])->name('two-factor.confirm');
     Route::delete('/two-factor', [TwoFactorController::class, 'disable'])->name('two-factor.disable');
 
@@ -114,10 +116,11 @@ Route::middleware('auth')->group(function () {
 });
 
 // Admin routes
+Route::redirect('/admin', '/admin/dashboard');
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
-        Route::post('/login', [AdminAuthController::class, 'login']);
+        Route::post('/login', [AdminAuthController::class, 'login'])->middleware('throttle:login');
     });
 
     Route::middleware(['auth', 'admin'])->group(function () {
@@ -157,6 +160,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Admin Two-Factor Authentication
         Route::get('/two-factor', [AdminTwoFactorController::class, 'show'])->name('two-factor.show');
         Route::post('/two-factor/enable', [AdminTwoFactorController::class, 'enable'])->name('two-factor.enable');
+        Route::get('/two-factor/setup', [AdminTwoFactorController::class, 'setup'])->name('two-factor.setup');
         Route::post('/two-factor/confirm', [AdminTwoFactorController::class, 'confirm'])->name('two-factor.confirm');
         Route::delete('/two-factor', [AdminTwoFactorController::class, 'disable'])->name('two-factor.disable');
 
@@ -168,6 +172,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/faqs', [FaqController::class, 'index'])->name('faqs.index');
         Route::post('/faqs', [FaqController::class, 'store'])->name('faqs.store');
         Route::put('/faqs/{faq}', [FaqController::class, 'update'])->name('faqs.update');
+        Route::post('/faqs/{faq}/move', [FaqController::class, 'move'])->name('faqs.move');
         Route::delete('/faqs/{faq}', [FaqController::class, 'destroy'])->name('faqs.destroy');
     });
 });

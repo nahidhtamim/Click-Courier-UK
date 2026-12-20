@@ -10,7 +10,8 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
+        // firstOrCreate, so re-seeding never resets a changed admin password
+        User::firstOrCreate(
             ['email' => 'admin@clickcourier.co.uk'],
             [
                 'name' => 'Admin',

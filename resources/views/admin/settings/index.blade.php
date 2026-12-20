@@ -255,7 +255,7 @@
         <div data-tab-content="terms" class="tab-content hidden">
             <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
                 <h3 class="font-bold text-slate-900 text-sm mb-4">Terms & Conditions</h3>
-                <p class="text-xs text-slate-400 mb-2">This content will be displayed on the <strong>/terms</strong> page. Use the rich text editor to format your terms.</p>
+                <p class="text-xs text-slate-400 mb-2">This content will be displayed on the <strong>/terms</strong> page. While it is empty, the page shows the standard text that comes with the website. Use the rich text editor to format your terms.</p>
                 <div>
                     <textarea name="settings[legal][terms_content]" rows="20" class="richtext">{{ $settings['legal']['terms_content'] ?? '' }}</textarea>
                 </div>
@@ -266,7 +266,7 @@
         <div data-tab-content="privacy" class="tab-content hidden">
             <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
                 <h3 class="font-bold text-slate-900 text-sm mb-4">Privacy Policy</h3>
-                <p class="text-xs text-slate-400 mb-2">This content will be displayed on the <strong>/privacy</strong> page. Use the rich text editor to format your privacy policy.</p>
+                <p class="text-xs text-slate-400 mb-2">This content will be displayed on the <strong>/privacy</strong> page. While it is empty, the page shows the standard text that comes with the website. Use the rich text editor to format your privacy policy.</p>
                 <div>
                     <textarea name="settings[legal][privacy_content]" rows="20" class="richtext">{{ $settings['legal']['privacy_content'] ?? '' }}</textarea>
                 </div>
@@ -327,7 +327,7 @@
             if (el.closest('.tab-content.hidden')) return;
             el.classList.add('ck-initialized');
             ClassicEditor.create(el, {
-                toolbar: ['bold', 'italic', 'underline', '|', 'bulletedList', 'numberedList', '|', 'link', '|', 'undo', 'redo', '|', 'removeFormat'],
+                toolbar: ['heading', '|', 'bold', 'italic', 'underline', '|', 'bulletedList', 'numberedList', '|', 'link', '|', 'undo', 'redo', '|', 'removeFormat'],
                 link: { addTargetToExternalLinks: true },
             }).catch(err => console.error(err));
         });

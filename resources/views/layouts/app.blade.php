@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Click Courier UK - Instant pay on every parcel. Be your own boss with 24/7 access to delivery jobs.">
     <title>@yield('title', 'Click Courier UK')</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,8 @@
                 @auth
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-1.5 text-slate-400 hover:text-emerald-400 transition-colors">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                        {{ Auth::user()->email }}
+                        <span class="hidden sm:inline">{{ Auth::user()->email }}</span>
+                        <span class="sm:hidden">My Account</span>
                     </a>
                     <form action="{{ route('logout') }}" method="POST" class="inline">
                         @csrf
@@ -72,7 +74,7 @@
                     @endauth
                 </div>
                 {{-- Mobile menu button --}}
-                <button id="mobile-menu-btn" class="md:hidden text-slate-700 p-2 rounded-lg hover:bg-slate-100 transition">
+                <button id="mobile-menu-btn" aria-label="Toggle menu" class="md:hidden text-slate-700 p-2 rounded-lg hover:bg-slate-100 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -97,7 +99,7 @@
     </nav>
 
     {{-- Page Content --}}
-    <main>
+    <main class="overflow-x-clip">
         @yield('content')
     </main>
 
@@ -151,6 +153,7 @@
                         <li><a href="/about" class="text-slate-400 hover:text-emerald-400 text-sm transition-colors flex items-center gap-2 group"><span class="w-1.5 h-1.5 rounded-full bg-slate-700 group-hover:bg-emerald-400 transition-colors"></span>About Us</a></li>
                         <li><a href="/pricing" class="text-slate-400 hover:text-emerald-400 text-sm transition-colors flex items-center gap-2 group"><span class="w-1.5 h-1.5 rounded-full bg-slate-700 group-hover:bg-emerald-400 transition-colors"></span>Pricing Plans</a></li>
                         <li><a href="/contact" class="text-slate-400 hover:text-emerald-400 text-sm transition-colors flex items-center gap-2 group"><span class="w-1.5 h-1.5 rounded-full bg-slate-700 group-hover:bg-emerald-400 transition-colors"></span>Contacts</a></li>
+                        <li><a href="/faqs" class="text-slate-400 hover:text-emerald-400 text-sm transition-colors flex items-center gap-2 group"><span class="w-1.5 h-1.5 rounded-full bg-slate-700 group-hover:bg-emerald-400 transition-colors"></span>FAQs</a></li>
                     </ul>
                 </div>
                 {{-- Services --}}
@@ -185,6 +188,17 @@
                                 <span class="text-slate-300 text-sm">{{ setting('company.address', 'United Kingdom') }}</span>
                             </div>
                         </li>
+                        @if(setting('company.phone'))
+                        <li class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 mb-0.5">Phone</p>
+                                <a href="tel:{{ preg_replace('/[^+\d]/', '', setting('company.phone')) }}" class="text-slate-300 hover:text-emerald-400 text-sm transition-colors">{{ setting('company.phone') }}</a>
+                            </div>
+                        </li>
+                        @endif
                     </ul>
                 </div>
             </div>
@@ -202,7 +216,7 @@
     </footer>
 
     {{-- Back to top --}}
-    <button id="back-to-top" class="fixed bottom-6 right-6 w-11 h-11 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-xl shadow-lg shadow-emerald-500/25 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50 hover:scale-110 hover:shadow-xl hover:shadow-emerald-500/30">
+    <button id="back-to-top" aria-label="Back to top" class="fixed bottom-6 right-6 w-11 h-11 bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-xl shadow-lg shadow-emerald-500/25 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50 hover:scale-110 hover:shadow-xl hover:shadow-emerald-500/30">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
     </button>
 

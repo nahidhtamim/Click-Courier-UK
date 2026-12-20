@@ -4,6 +4,10 @@
 
 @section('content')
 
+    @if(session('success'))
+        <div class="bg-emerald-50 border-b border-emerald-200 text-emerald-700 text-sm text-center px-4 py-3">{{ session('success') }}</div>
+    @endif
+
     {{-- Hero Section --}}
     <section class="relative min-h-[85vh] flex items-center overflow-hidden bg-slate-900">
         {{-- Background Image --}}
@@ -75,10 +79,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">9,000+ Daily Parcels</h3>
                     <p class="text-slate-500 text-sm leading-relaxed">Get instant access to over 9,000 parcels daily. Work with leading clients in the UK, all in real time.</p>
-                    <div class="mt-5 flex items-center gap-1.5 text-emerald-500 text-xs font-semibold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <a href="/about" class="mt-5 flex items-center gap-1.5 text-emerald-500 text-xs font-semibold transition-all duration-300 after:absolute after:inset-0 after:content-['']">
                         Learn more
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                    </div>
+                    </a>
                 </div>
                 {{-- Card 2 --}}
                 <div class="group relative bg-white rounded-2xl p-8 shadow-xl shadow-slate-200/60 border border-slate-100 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 hover:border-amber-200 overflow-hidden">
@@ -88,10 +92,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">Instant Payouts</h3>
                     <p class="text-slate-500 text-sm leading-relaxed"><strong class="text-slate-700">No more waiting days or weeks.</strong> Withdraw your earnings instantly and auto-generate professional invoices on the go.</p>
-                    <div class="mt-5 flex items-center gap-1.5 text-amber-500 text-xs font-semibold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <a href="/pricing" class="mt-5 flex items-center gap-1.5 text-amber-500 text-xs font-semibold transition-all duration-300 after:absolute after:inset-0 after:content-['']">
                         Learn more
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                    </div>
+                    </a>
                 </div>
                 {{-- Card 3 --}}
                 <div class="group relative bg-white rounded-2xl p-8 shadow-xl shadow-slate-200/60 border border-slate-100 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10 hover:border-blue-200 overflow-hidden">
@@ -101,10 +105,10 @@
                     </div>
                     <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">Works Everywhere</h3>
                     <p class="text-slate-500 text-sm leading-relaxed">Access jobs, manage subscriptions, and receive updates all from your phone. Works across all devices.</p>
-                    <div class="mt-5 flex items-center gap-1.5 text-blue-500 text-xs font-semibold opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    <a href="/about" class="mt-5 flex items-center gap-1.5 text-blue-500 text-xs font-semibold transition-all duration-300 after:absolute after:inset-0 after:content-['']">
                         Learn more
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                    </div>
+                    </a>
                 </div>
             </div>
         </div>
@@ -114,15 +118,15 @@
     <section class="py-10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-center gap-4 fade-up">
-                <a href="#" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-semibold shadow-sm hover:bg-emerald-500 hover:border-emerald-500 hover:text-white hover:shadow-lg hover:shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5">
+                <a href="/about" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-semibold shadow-sm hover:bg-emerald-500 hover:border-emerald-500 hover:text-white hover:shadow-lg hover:shadow-emerald-500/25 transition-all duration-300 hover:-translate-y-0.5">
                     <svg class="w-4 h-4 text-emerald-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     Same-Day Delivery
                 </a>
-                <a href="#" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-semibold shadow-sm hover:bg-amber-500 hover:border-amber-500 hover:text-white hover:shadow-lg hover:shadow-amber-500/25 transition-all duration-300 hover:-translate-y-0.5">
+                <a href="/pricing" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-semibold shadow-sm hover:bg-amber-500 hover:border-amber-500 hover:text-white hover:shadow-lg hover:shadow-amber-500/25 transition-all duration-300 hover:-translate-y-0.5">
                     <svg class="w-4 h-4 text-amber-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1"/></svg>
                     Instant Pay & Self-Invoicing
                 </a>
-                <a href="#" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-semibold shadow-sm hover:bg-blue-500 hover:border-blue-500 hover:text-white hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5">
+                <a href="/about" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-slate-200 text-slate-700 text-sm font-semibold shadow-sm hover:bg-blue-500 hover:border-blue-500 hover:text-white hover:shadow-lg hover:shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5">
                     <svg class="w-4 h-4 text-blue-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     Complete Delivery Solution
                 </a>

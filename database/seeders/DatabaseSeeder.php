@@ -15,7 +15,12 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             PlanSeeder::class,
             SettingsSeeder::class,
-            TestUserSeeder::class,
+            FaqSeeder::class,
         ]);
+
+        // Demo driver with a known password: never on the live site
+        if (!app()->environment('production')) {
+            $this->call(TestUserSeeder::class);
+        }
     }
 }

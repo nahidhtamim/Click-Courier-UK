@@ -30,7 +30,7 @@ class RegisterController extends Controller
         $validated = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email|unique:pending_registrations,email',
+            'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|min:8|confirmed',
             'phone' => 'nullable|string|max:50',
             'driving_licence_front' => 'required|file|mimes:jpg,jpeg,png,pdf|max:5120',
@@ -39,6 +39,15 @@ class RegisterController extends Controller
             'plan_id' => 'required|exists:plans,id',
             'auto_renew' => 'boolean',
         ]);
+
+        // Someone who abandoned an earlier attempt can simply start again
+        $previous = PendingRegistration::where('email', $validated['email'])->first();
+
+        if ($previous && !$this->releasePending($previous)) {
+            return back()->withInput()->withErrors([
+                'email' => 'A payment for this email address is already being processed. Please check your inbox or contact us.',
+            ]);
+        }
 
         $uuid = Str::uuid()->toString();
 
@@ -68,31 +77,9 @@ class RegisterController extends Controller
         if (config('stripe.secret')) {
             \Stripe\Stripe::setApiKey(config('stripe.secret'));
 
-            $lineItems = [];
-
-            if ($plan->stripe_price_id) {
-                $lineItems[] = [
-                    'price' => $plan->stripe_price_id,
-                    'quantity' => 1,
-                ];
-            } else {
-                // Fallback: create price on the fly if no stripe_price_id set
-                $lineItems[] = [
-                    'price_data' => [
-                        'currency' => 'gbp',
-                        'product_data' => [
-                            'name' => $plan->name,
-                            'description' => $plan->tagline,
-                        ],
-                        'unit_amount' => (int) ($plan->price * 100),
-                    ],
-                    'quantity' => 1,
-                ];
-            }
-
             $checkout = \Stripe\Checkout\Session::create([
                 'payment_method_types' => ['card'],
-                'line_items' => $lineItems,
+                'line_items' => [$plan->stripeLineItem()],
                 'mode' => 'payment',
                 'success_url' => route('register.success') . '?session_id={CHECKOUT_SESSION_ID}',
                 'cancel_url' => route('register.cancel') . '?session_id={CHECKOUT_SESSION_ID}',
@@ -121,6 +108,11 @@ class RegisterController extends Controller
 
         $pending = PendingRegistration::where('stripe_checkout_session_id', $sessionId)->first();
 
+        // Stripe's webhook may have created the account before the browser returned
+        if (!$pending && Subscription::where('stripe_checkout_session_id', $sessionId)->exists()) {
+            return redirect()->route('login')->with('status', 'Your account is ready. Please log in to continue.');
+        }
+
         if (!$pending) {
             return redirect()->route('register')->with('error', 'Registration not found.');
         }
@@ -145,9 +137,7 @@ class RegisterController extends Controller
         if ($sessionId) {
             $pending = PendingRegistration::where('stripe_checkout_session_id', $sessionId)->first();
             if ($pending) {
-                // Clean up files
-                Storage::disk('local')->deleteDirectory('pending/' . dirname($pending->driving_licence_front));
-                $pending->delete();
+                $this->releasePending($pending);
             }
         }
 
@@ -178,10 +168,41 @@ class RegisterController extends Controller
                 if ($pending && !User::where('email', $pending->email)->exists()) {
                     $this->createUserFromPending($pending, $session->id);
                 }
+            } else {
+                // A logged-in driver bought a plan
+                Subscription::fulfilCheckout($session);
             }
         }
 
         return response('OK', 200);
+    }
+
+    /**
+     * Remove an unfinished registration. Its Stripe session is closed first;
+     * if that fails the payment may have gone through, so keep the record.
+     */
+    protected function releasePending(PendingRegistration $pending): bool
+    {
+        if ($pending->stripe_checkout_session_id && config('stripe.secret')) {
+            try {
+                \Stripe\Stripe::setApiKey(config('stripe.secret'));
+                $session = \Stripe\Checkout\Session::retrieve($pending->stripe_checkout_session_id);
+
+                if ($session->status === 'complete') {
+                    return false;
+                }
+                if ($session->status === 'open') {
+                    $session->expire();
+                }
+            } catch (\Exception $e) {
+                report($e);
+                return false;
+            }
+        }
+
+        $pending->discard();
+
+        return true;
     }
 
     protected function createUserFromPending(PendingRegistration $pending, ?string $sessionId = null)
@@ -222,20 +243,7 @@ class RegisterController extends Controller
         Storage::disk('local')->deleteDirectory($pendingDir);
 
         // Create subscription with plan snapshots
-        Subscription::create([
-            'user_id' => $user->id,
-            'plan_id' => $plan->id,
-            'stripe_checkout_session_id' => $sessionId,
-            'status' => 'active',
-            'amount_paid' => $plan->price,
-            'starts_at' => now(),
-            'ends_at' => now()->addMonths($plan->duration_months),
-            'auto_renew' => $pending->auto_renew,
-            'plan_name_snapshot' => $plan->name,
-            'plan_price_snapshot' => $plan->price,
-            'plan_commission_snapshot' => $plan->commission_rate,
-            'plan_duration_snapshot' => $plan->duration_months,
-        ]);
+        Subscription::startFor($user, $plan, $sessionId);
 
         // Delete pending registration
         $pending->delete();

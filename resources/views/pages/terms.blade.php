@@ -22,7 +22,7 @@
                 @if(setting('legal.terms_content'))
                     {!! setting('legal.terms_content') !!}
                 @else
-                    <p class="text-slate-400 text-center">Terms & Conditions content has not been added yet.</p>
+                    @include('legal.terms')
                 @endif
             </div>
         </div>

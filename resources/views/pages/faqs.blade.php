@@ -21,17 +21,17 @@
             @if($faqs->count())
                 <div class="space-y-4">
                     @foreach($faqs as $faq)
-                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden" x-data="{ open: false }">
-                            <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+                        <details class="group bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                            <summary class="px-6 py-5 flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-slate-50 transition-colors">
                                 <span class="text-sm font-semibold text-slate-900 pr-4">{{ $faq->question }}</span>
-                                <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" :class="open && 'rotate-180'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                            </button>
-                            <div x-show="open" x-collapse class="px-6 pb-5">
+                                <svg class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                            </summary>
+                            <div class="px-6 pb-5">
                                 <div class="text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
                                     {!! nl2br(e($faq->answer)) !!}
                                 </div>
                             </div>
-                        </div>
+                        </details>
                     @endforeach
                 </div>
             @else
@@ -52,7 +52,3 @@
     </section>
 
 @endsection
-
-@push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-@endpush

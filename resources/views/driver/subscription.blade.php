@@ -18,7 +18,7 @@
                         <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-lg font-bold text-slate-900">{{ $activeSubscription->plan->name }}</h3>
+                        <h3 class="text-lg font-bold text-slate-900">{{ $activeSubscription->plan_name }}</h3>
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold">Active</span>
                     </div>
                 </div>
@@ -106,6 +106,7 @@
             <div class="px-8 py-6 border-b border-slate-100">
                 <h3 class="text-sm font-bold text-slate-900">Payment History</h3>
             </div>
+            <div class="overflow-x-auto">
             <table class="w-full">
                 <thead>
                     <tr class="border-b border-slate-100">
@@ -119,7 +120,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @foreach($subscriptions as $sub)
                         <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="px-8 py-4 text-sm font-medium text-slate-900">{{ $sub->plan->name ?? 'Unknown' }}</td>
+                            <td class="px-8 py-4 text-sm font-medium text-slate-900">{{ $sub->plan_name }}</td>
                             <td class="px-4 py-4 text-sm text-slate-600">&pound;{{ number_format($sub->amount_paid, 2) }}</td>
                             <td class="px-4 py-4 text-xs text-slate-500">
                                 {{ $sub->starts_at?->format('d M Y') ?? 'N/A' }} - {{ $sub->ends_at?->format('d M Y') ?? 'N/A' }}
@@ -143,6 +144,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
         </div>
     @endif
 

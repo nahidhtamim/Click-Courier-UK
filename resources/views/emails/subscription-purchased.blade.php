@@ -17,7 +17,7 @@
             </tr>
             <tr>
                 <td style="padding: 6px 0; color: #475569; font-size: 14px; border-top: 1px solid #d1fae5;">Amount Paid</td>
-                <td style="padding: 6px 0; color: #0f172a; font-size: 14px; font-weight: 600; text-align: right; border-top: 1px solid #d1fae5;">R{{ number_format($subscription->amount_paid, 2) }}</td>
+                <td style="padding: 6px 0; color: #0f172a; font-size: 14px; font-weight: 600; text-align: right; border-top: 1px solid #d1fae5;">&pound;{{ number_format($subscription->amount_paid, 2) }}</td>
             </tr>
         </table>
     </div>

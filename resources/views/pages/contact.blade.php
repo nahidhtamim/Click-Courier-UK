@@ -58,26 +58,31 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div>
                                     <label class="block text-xs font-medium text-slate-500 mb-2 uppercase tracking-wider">First Name *</label>
-                                    <input type="text" name="first_name" required class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none placeholder-slate-300" placeholder="John">
+                                    <input type="text" name="first_name" value="{{ old('first_name') }}" aria-label="First Name" required class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none placeholder-slate-300" placeholder="John">
+                                    @error('first_name') <p class="mt-2 text-xs text-red-500">{{ $message }}</p> @enderror
                                 </div>
                                 <div>
                                     <label class="block text-xs font-medium text-slate-500 mb-2 uppercase tracking-wider">Last Name *</label>
-                                    <input type="text" name="last_name" required class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none placeholder-slate-300" placeholder="Doe">
+                                    <input type="text" name="last_name" value="{{ old('last_name') }}" aria-label="Last Name" required class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none placeholder-slate-300" placeholder="Doe">
+                                    @error('last_name') <p class="mt-2 text-xs text-red-500">{{ $message }}</p> @enderror
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div>
                                     <label class="block text-xs font-medium text-slate-500 mb-2 uppercase tracking-wider">Email *</label>
-                                    <input type="email" name="email" required class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none placeholder-slate-300" placeholder="john@example.com">
+                                    <input type="email" name="email" value="{{ old('email') }}" aria-label="Email" required class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none placeholder-slate-300" placeholder="john@example.com">
+                                    @error('email') <p class="mt-2 text-xs text-red-500">{{ $message }}</p> @enderror
                                 </div>
                                 <div>
                                     <label class="block text-xs font-medium text-slate-500 mb-2 uppercase tracking-wider">Phone</label>
-                                    <input type="tel" name="phone" class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none placeholder-slate-300" placeholder="+44 ___-___-____">
+                                    <input type="tel" name="phone" value="{{ old('phone') }}" aria-label="Phone" class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none placeholder-slate-300" placeholder="+44 ___-___-____">
+                                    @error('phone') <p class="mt-2 text-xs text-red-500">{{ $message }}</p> @enderror
                                 </div>
                             </div>
                             <div>
                                 <label class="block text-xs font-medium text-slate-500 mb-2 uppercase tracking-wider">Message</label>
-                                <textarea name="message" rows="4" class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none resize-none placeholder-slate-300" placeholder="How can we help you?"></textarea>
+                                <textarea name="message" rows="4" class="w-full border-b-2 border-slate-200 pb-3 text-sm text-slate-800 bg-transparent modern-input focus:outline-none resize-none placeholder-slate-300" aria-label="Message" placeholder="How can we help you?">{{ old('message') }}</textarea>
+                                @error('message') <p class="mt-2 text-xs text-red-500">{{ $message }}</p> @enderror
                             </div>
                             <button type="submit" class="group inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold rounded-full transition-all shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 text-xs uppercase tracking-wider">
                                 Send Message

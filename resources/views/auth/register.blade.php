@@ -224,6 +224,9 @@
                         <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </button>
 
+                    <p class="text-center text-xs text-slate-500">
+                        By registering, you agree to our <a href="/terms" target="_blank" class="text-emerald-500 hover:text-emerald-600 font-semibold">Terms &amp; Conditions</a> and confirm you have read our <a href="/privacy" target="_blank" class="text-emerald-500 hover:text-emerald-600 font-semibold">Privacy Policy</a>.
+                    </p>
                     <p class="text-center text-xs text-slate-400">
                         You will be redirected to Stripe for secure payment. We accept all major cards, Google Pay, and Apple Pay.
                     </p>

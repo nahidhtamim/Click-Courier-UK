@@ -6,6 +6,7 @@
 @section('content')
 
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
         <table class="w-full">
             <thead>
                 <tr class="border-b border-slate-100">
@@ -43,6 +44,7 @@
                 @endforelse
             </tbody>
         </table>
+        </div>
 
         @if($submissions->hasPages())
             <div class="px-6 py-4 border-t border-slate-100">

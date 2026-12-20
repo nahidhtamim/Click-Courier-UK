@@ -40,11 +40,18 @@ Laravel 12, PHP 8.2+, SQLite, Blade, Tailwind 4 with Vite, Stripe Checkout (one-
 ## Deployment checklist
 
 - `APP_ENV=production` and `APP_DEBUG=false`
-- Change every seeded password, and make sure the test driver doesn't exist
+- Set `SEED_ADMIN_PASSWORD` before seeding. Change every seeded password, and make sure the test driver doesn't exist
 - Cron, every minute: `php artisan schedule:run`. It expires old plans and deletes abandoned registrations with their documents. The Privacy Policy relies on this.
 - Stripe webhook: send `checkout.session.completed` to `/stripe/webhook`, and set `STRIPE_WEBHOOK_SECRET`
 - `php artisan storage:link`, and real mail settings
 - Back up the database and `storage/app/private` before updating
+
+## Client review demo (Render, free plan)
+
+- Lives on the `demo` branch. `render.yaml`, `Dockerfile` and `docker/` set it up; pushing to `demo` redeploys it.
+- It sleeps after 15 minutes without visitors and takes about a minute to wake. All test data resets each time it restarts, so never use this setup for real customers.
+- Render generates the admin and driver passwords: see `SEED_ADMIN_PASSWORD` and `SEED_DRIVER_PASSWORD` in the service's Environment tab.
+- No Stripe keys and no real emails. `DEMO_MODE` shows the banner.
 
 ## Things to know in the code
 

@@ -13,6 +13,8 @@
 </head>
 <body class="font-sans antialiased text-gray-700 bg-white">
 
+    @include('partials.demo-banner')
+
     {{-- Top Utility Bar --}}
     <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-2.5">

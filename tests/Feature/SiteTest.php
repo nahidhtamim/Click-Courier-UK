@@ -8,6 +8,7 @@ use App\Models\Subscription;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use PragmaRX\Google2FA\Google2FA;
@@ -241,4 +242,21 @@ test('legal pages show the standard text until an admin saves their own', functi
 
     App\Models\Setting::set('legal.terms_content', '<p>Custom terms</p>');
     $this->get('/terms')->assertSee('Custom terms')->assertDontSee('Self-employed status');
+});
+
+test('the demo banner only shows in demo mode', function () {
+    $this->get('/')->assertDontSee('Demo site for review');
+    config(['app.demo' => true]);
+    $this->get('/')->assertSee('Demo site for review');
+    $this->actingAs($this->admin)->get('/admin/dashboard')->assertSee('Demo site for review');
+});
+
+test('seeding outside local development needs its own admin password', function () {
+    User::query()->delete();
+    app()->detectEnvironment(fn () => 'demo');
+    expect(fn () => (new Database\Seeders\AdminSeeder())->run())->toThrow(RuntimeException::class);
+
+    config(['app.seed_admin_password' => 'from-the-host']);
+    (new Database\Seeders\AdminSeeder())->run();
+    expect(Hash::check('from-the-host', User::where('is_admin', true)->first()->password))->toBeTrue();
 });

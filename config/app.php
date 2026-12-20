@@ -54,6 +54,16 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Shows a "demo, no real data" banner on every page
+    'demo' => (bool) env('DEMO_MODE', false),
+
+    // Set to "*" only when the host's own proxy is the sole way in (e.g. Render)
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    // Passwords given to the seeded accounts
+    'seed_admin_password' => env('SEED_ADMIN_PASSWORD'),
+    'seed_driver_password' => env('SEED_DRIVER_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

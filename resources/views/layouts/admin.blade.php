@@ -109,6 +109,8 @@
 
         {{-- Main Content --}}
         <main class="flex-1 min-w-0 lg:ml-64">
+            @include('partials.demo-banner')
+
             {{-- Top Bar --}}
             <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200 px-4 sm:px-8 py-4">
                 <div class="flex items-center justify-between">
